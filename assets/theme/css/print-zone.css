@@ -1,0 +1,238 @@
+/* Print Zone — visual refresh */
+:root {
+  color-scheme: dark;
+  --pz-bg: #0b1116;
+  --pz-surface: #121d24;
+  --pz-surface-raised: #182630;
+  --pz-ink: #edf5f2;
+  --pz-muted: #a7b8b6;
+  --pz-mint: #83f0c5;
+  --pz-orange: #ff9a45;
+  --pz-line: rgba(179, 220, 207, .14);
+  --pz-glow: 0 22px 65px rgba(0, 0, 0, .28);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body {
+  background: var(--pz-bg);
+  color: var(--pz-ink);
+  font-family: "Inter Tight", Inter, system-ui, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 82% 4%, rgba(131,240,197,.075), transparent 34%),
+              radial-gradient(ellipse at 8% 45%, rgba(255,154,69,.055), transparent 35%);
+}
+section { background-color: var(--pz-bg); color: var(--pz-ink); }
+section:not(.menu):not(.footer5) { padding-top: clamp(4rem, 7vw, 7rem); padding-bottom: clamp(4rem, 7vw, 7rem); }
+.container { max-width: 1160px; }
+.mbr-section-title, h1, h2, h3, h4, h5, h6, .card-title, .item-title { color: var(--pz-ink); letter-spacing: -.025em; }
+.mbr-text, .card-text, .item-subtitle { color: var(--pz-muted); }
+.text-warning, .text-primary { color: var(--pz-mint) !important; }
+a { color: var(--pz-mint); transition: color .22s ease, opacity .22s ease; }
+a:hover { color: var(--pz-orange); }
+/* Floating glass navigation */
+.menu { z-index: 20; }
+.menu .navbar {
+  background: rgba(10, 17, 22, .82) !important;
+  border-bottom: 1px solid var(--pz-line);
+  box-shadow: 0 8px 35px rgba(0,0,0,.14);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  transition: background .25s ease, box-shadow .25s ease;
+}
+.menu .navbar-brand { gap: .65rem; }
+.navbar-logo img { border-radius: 12px; transition: transform .25s ease; }
+.navbar-logo a:hover img { transform: rotate(-5deg) scale(1.06); }
+.navbar-caption { font-weight: 750; letter-spacing: .02em; }
+.navbar-nav .nav-link { position: relative; font-weight: 600; transition: color .2s ease, transform .2s ease; }
+.navbar-nav .nav-link::after { content: ""; position: absolute; left: .65rem; right: .65rem; bottom: .45rem; height: 2px; background: var(--pz-mint); transform: scaleX(0); transform-origin: left; transition: transform .23s ease; }
+.navbar-nav .nav-link:hover { color: var(--pz-mint) !important; transform: translateY(-1px); }
+.navbar-nav .nav-link:hover::after { transform: scaleX(1); }
+.navbar-toggler { border: 1px solid var(--pz-line) !important; border-radius: 12px; }
+/* Bold, soft-glow actions */
+.btn, .item-btn {
+  border-radius: 999px !important; padding: .8rem 1.45rem !important;
+  font-weight: 700 !important; letter-spacing: .015em;
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease !important;
+}
+.btn-warning, .btn-primary, .btn-warning-outline:hover, .btn-primary-outline:hover, .item-btn:hover {
+  background: var(--pz-mint) !important; border-color: var(--pz-mint) !important; color: #0a1714 !important;
+  box-shadow: 0 8px 28px rgba(131,240,197,.2);
+}
+.btn-warning-outline, .btn-primary-outline, .item-btn {
+  border-color: rgba(131,240,197,.65) !important; color: var(--pz-mint) !important;
+  background: rgba(131,240,197,.035) !important;
+}
+.btn:hover, .item-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(131,240,197,.22); }
+/* A dimensional, maker-inspired landing hero */
+.header19 { min-height: min(820px, 100svh); display: flex; align-items: center; overflow: hidden; isolation: isolate; }
+.header19::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: radial-gradient(ellipse at 77% 50%, rgba(131,240,197,.15), transparent 38%),
+              radial-gradient(ellipse at 88% 73%, rgba(255,154,69,.12), transparent 29%),
+              linear-gradient(130deg, #0b1116 12%, #112029 58%, #0b1116 100%);
+}
+.header19 .content-wrap { padding-top: clamp(4rem, 10vh, 8rem); padding-bottom: 3rem; animation: pz-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.header19 h1 { max-width: 850px; font-size: clamp(3rem, 8vw, 6.8rem); line-height: .98; letter-spacing: -.065em; }
+.header19 h1 strong { background: linear-gradient(100deg, #fff 10%, var(--pz-mint) 75%, #ffbc7c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.header19 .mbr-text { max-width: 610px; font-size: clamp(1.1rem, 2vw, 1.4rem); }
+.header19 .mbr-description { color: var(--pz-orange); letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+/* Image, feature, and pricing cards */
+.features-image .item-wrapper, .features-without-image .item-wrapper,
+.pricing02 .item-wrapper, .pricing03 .item-wrapper, .pricing04 .item-wrapper,
+.item-wrapper, .card-wrapper {
+  background: linear-gradient(145deg, rgba(24,38,48,.96), rgba(16,27,34,.98)) !important;
+  border: 1px solid var(--pz-line); border-radius: 22px !important;
+  box-shadow: var(--pz-glow); overflow: hidden;
+  transition: transform .32s cubic-bezier(.2,.7,.2,1), border-color .32s ease, box-shadow .32s ease;
+}
+.features-image .item-wrapper:hover, .features-without-image .item-wrapper:hover,
+.pricing02 .item-wrapper:hover, .pricing03 .item-wrapper:hover, .pricing04 .item-wrapper:hover,
+section .card-wrapper:hover { transform: translateY(-7px); border-color: rgba(131,240,197,.42); box-shadow: 0 28px 72px rgba(0,0,0,.4), 0 0 30px rgba(131,240,197,.06); }
+.features-image .item-img { overflow: hidden; background: #0d151a; }
+.features-image .item-img img, .article05 .image-wrapper img, .item-wrapper > img {
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+}
+.features-image .item-wrapper:hover .item-img img { transform: scale(1.055); }
+.features-image .item-content { padding: clamp(1.2rem, 3vw, 2rem); }
+.features-without-image .iconfont-wrapper { color: var(--pz-mint); filter: drop-shadow(0 0 14px rgba(131,240,197,.24)); }
+.features-without-image .iconfont-wrapper .mbr-iconfont { font-size: 2rem; }
+.item-title, .card-title { font-weight: 750; }
+/* Forms and contact panels */
+input, textarea, select, .form-control { color: var(--pz-ink) !important; background: rgba(255,255,255,.055) !important; border: 1px solid var(--pz-line) !important; border-radius: 12px !important; }
+input:focus, textarea:focus, select:focus, .form-control:focus { border-color: var(--pz-mint) !important; box-shadow: 0 0 0 3px rgba(131,240,197,.12) !important; }
+.contacts01 .item-wrapper { padding: 1.4rem; }
+/* Media, tables, and footers */
+img { border-radius: 12px; }
+.media-wrap img { max-width: 150px; height: auto; }
+.footer5 { background: #080e12 !important; border-top: 1px solid var(--pz-line); }
+.footer5 .mbr-text { color: var(--pz-muted) !important; }
+.footer5 hr { border-color: var(--pz-line) !important; opacity: 1 !important; }
+footer, table { color: var(--pz-ink); }
+::selection { color: #07130f; background: var(--pz-mint); }
+:focus-visible { outline: 3px solid var(--pz-orange); outline-offset: 4px; }
+@keyframes pz-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 991px) {
+  .menu .navbar-collapse { margin-top: .75rem; padding: .75rem 1rem 1rem; border: 1px solid var(--pz-line); border-radius: 16px; background: rgba(10,17,22,.96); }
+  .navbar-nav .nav-link::after { display: none; }
+  .navbar-buttons { padding-top: .5rem; }
+}
+@media (max-width: 575px) {
+  section:not(.menu):not(.footer5) { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .header19 { min-height: 88svh; }
+  .header19 h1 { font-size: clamp(2.8rem, 14vw, 4.1rem); }
+  .features-image .item-content { padding: 1.25rem; }
+  .btn, .item-btn { padding: .72rem 1.15rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+/* Keep the palette ahead of Mobirise section-specific defaults. */
+section[class*="cid-"]:not(.menu):not(.footer5) {
+  background-color: var(--pz-bg) !important;
+  padding-top: clamp(4rem, 7vw, 7rem) !important;
+  padding-bottom: clamp(4rem, 7vw, 7rem) !important;
+}
+section[class*="cid-"] .mbr-section-title,
+section[class*="cid-"] .card-title,
+section[class*="cid-"] .item-title,
+section[class*="cid-"] h1,
+section[class*="cid-"] h2,
+section[class*="cid-"] h3,
+section[class*="cid-"] h4,
+section[class*="cid-"] h5,
+section[class*="cid-"] h6 { color: var(--pz-ink) !important; }
+section[class*="cid-"] .mbr-text,
+section[class*="cid-"] .card-text,
+section[class*="cid-"] .item-subtitle { color: var(--pz-muted) !important; }
+@media (max-width: 575px) {
+  section[class*="cid-"]:not(.menu):not(.footer5) { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+}
+/* One palette for Mobirise utilities, inline accents, and generated cards. */
+body :is(.text-warning, .text-primary, .text-info, .text-success, .text-danger, .text-secondary, .text-dark, .text-black, .text-body, .text-muted) { color: var(--pz-mint) !important; }
+body :is(p, li, span, small, label, .list-group-item, .accordion-button, .accordion-body, .card-subtitle, .mbr-section-subtitle) { color: var(--pz-muted) !important; }
+body :is(.list-group-item, .accordion-button, .accordion-item, .accordion-body, .table, .table tr, .table td, .table th) {
+  background: var(--pz-surface) !important; color: var(--pz-ink) !important; border-color: var(--pz-line) !important;
+}
+body :is(.btn, button:not(.navbar-toggler), input[type="submit"], input[type="button"]) {
+  color: var(--pz-mint) !important; background-color: var(--pz-surface-raised) !important;
+  border-color: rgba(131,240,197,.55) !important;
+}
+body :is(.btn, button:not(.navbar-toggler), input[type="submit"], input[type="button"]):hover {
+  color: #0a1714 !important; background-color: var(--pz-mint) !important; border-color: var(--pz-mint) !important;
+}
+/* Clear, high-contrast navigation */
+.menu .navbar .navbar-caption,
+.menu .navbar .navbar-caption-wrap a,
+.menu .navbar .navbar-nav .nav-link {
+  color: #f3fbf7 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 10px rgba(0,0,0,.35);
+}
+.menu .navbar .navbar-nav .nav-link:hover,
+.menu .navbar .navbar-caption-wrap a:hover { color: var(--pz-mint) !important; }
+.menu .navbar .navbar-buttons .btn {
+  color: #17110b !important;
+  background: var(--pz-orange) !important;
+  border: 1px solid var(--pz-orange) !important;
+  box-shadow: 0 6px 22px rgba(255,154,69,.22);
+}
+.menu .navbar .navbar-buttons .btn:hover {
+  color: #07130f !important;
+  background: var(--pz-mint) !important;
+  border-color: var(--pz-mint) !important;
+  box-shadow: 0 8px 26px rgba(131,240,197,.25);
+}
+.menu .navbar .navbar-collapse { background-color: rgba(10,17,22,.98); }
+/* Floating navigation capsule instead of a full-width dark slab */
+.menu {
+  background: transparent !important;
+  pointer-events: none;
+}
+.menu .navbar {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: .8rem 1rem;
+  pointer-events: none;
+}
+.menu .navbar > .container {
+  max-width: 1120px;
+  min-height: 76px;
+  padding: .45rem .85rem .45rem 1.15rem;
+  border: 1px solid rgba(187, 222, 209, .2);
+  border-radius: 999px;
+  background: rgba(15, 25, 31, .82);
+  box-shadow: 0 12px 38px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.045);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
+  pointer-events: auto;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.menu .navbar > .container:hover {
+  background: rgba(18, 30, 36, .94);
+  border-color: rgba(131,240,197,.3);
+  box-shadow: 0 16px 42px rgba(0,0,0,.3), 0 0 24px rgba(131,240,197,.055);
+}
+.menu .navbar .navbar-collapse { background: transparent !important; }
+@media (max-width: 991px) {
+  .menu .navbar { padding: .55rem .7rem; }
+  .menu .navbar > .container {
+    min-height: 68px;
+    padding: .45rem .7rem .45rem 1rem;
+    border-radius: 24px;
+  }
+  .menu .navbar .navbar-collapse {
+    margin-top: .65rem;
+    padding: .4rem .3rem .6rem;
+    border: 0;
+    border-top: 1px solid var(--pz-line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .menu .navbar .navbar-collapse.show,
+  .menu .navbar .navbar-collapse.collapsing { background: transparent !important; }
+}
